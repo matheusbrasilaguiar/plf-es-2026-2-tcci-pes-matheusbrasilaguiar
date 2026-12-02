@@ -1,0 +1,134 @@
+\section{Materiais e Métodos}
+\label{sec:meteriais}
+
+Esta seção descreve como o estudo é conduzido. A Seção~\ref{subsec:tipo} apresenta o tipo de pesquisa e uma visão geral do método, e a Seção~\ref{subsec:ambiente} descreve os materiais, o ambiente e o acesso aos dados. A Seção~\ref{subsec:procedimentos} detalha as três fases do método e os instrumentos, e a Seção~\ref{subsec:metricas} trata das métricas e da análise estatística. Por fim, a Seção~\ref{subsec:preliminares} relata os testes já realizados, e a Seção~\ref{subsec:cronograma} apresenta as etapas e o cronograma do TCC~II.
+
+\subsection{Tipo de pesquisa e visão geral}
+\label{subsec:tipo}
+
+Este trabalho é uma pesquisa aplicada e quantitativa, conduzida como um experimento controlado~\cite{wohlin2012experimentation}. Em um experimento, o pesquisador manipula variáveis independentes e mede o efeito sobre variáveis dependentes~\cite{wohlin2012experimentation}. Isso permite comparar técnicas e ferramentas sob condições controladas. Aqui, a variável independente é a abordagem de detecção, com seis níveis: os dois analisadores e os dois LLMs sem e com o guia de segurança da SDF. As variáveis dependentes são as métricas de detecção por classe. Os objetos experimentais são contratos com falhas injetadas, cujo gabarito é conhecido por construção. Uma análise qualitativa dos erros das ferramentas complementa os resultados quantitativos.
+
+O estudo é também uma replicação operacional de Chen et al. (2025) e Salzano et al. (2026)~\cite{gomez2014understanding}. Ele mantém as perguntas desses trabalhos, mas altera a população de objetos e parte do protocolo. O método tem três fases, apresentadas na Figura~\ref{fig:metodologia}. A Fase~1 seleciona as classes de vulnerabilidade, a Fase~2 injeta e valida falhas dessas classes e a Fase~3 avalia as abordagens. Cada fase usa como entrada o resultado da anterior. No TCC~I, o corpus de auditorias foi identificado e a Fase~2 foi testada em um piloto com uma classe (Seção~\ref{subsec:preliminares}). O TCC~II executa as três fases completas.
+
+\begin{figure}[ht]
+\centering
+\input{figuras/metodologia}
+\caption{Fases do método, com atividades, artefatos e ferramentas}
+\label{fig:metodologia}
+\end{figure}
+
+\subsection{Materiais e ambiente}
+\label{subsec:ambiente}
+
+Os contratos-base vêm de duas fontes de código aberto: os exemplos de contratos da SDF~\cite{sdf2026examples} e a biblioteca de contratos da OpenZeppelin~\cite{openzeppelin2026stellar}. As duas usam o SDK do Soroban 28.0.0, com versões fixadas pelo identificador de \textit{commit}. O guia de segurança da SDF é usado na versão de 20 de novembro de 2026 (\textit{commit} 32aa999), que descreve 12 classes~\cite{sdf2026security}. Os analisadores avaliados são os dois recomendados pelo guia: o Scout~\cite{coinfabrik2026scout} e o Soroban Security Detectors SDK~\cite{openzeppelin2025detectors}. O Scout é usado na versão 0.3.17, que declara suporte ao SDK~28.
+
+Empregam-se dois LLMs comerciais, um da família Claude, da Anthropic, e um da família GPT, da OpenAI, com versão e parâmetros de geração fixos, registrados na execução. A família GPT foi avaliada nos trabalhos de base~\cite{chen2025chatgpt,salzano2026empirical}, e a família Claude acrescenta um segundo fornecedor. Os experimentos rodam em Linux, com versões registradas do compilador Rust e das dependências. As medições de tempo usam uma única máquina, cuja configuração é reportada com os resultados.
+
+Todos os dados do estudo são públicos ou já estão disponíveis ao autor. Os relatórios de auditoria vêm do Stellar Security Portal, mantido pela Inferara e indicado na página de ferramentas de segurança da Stellar~\cite{inferara2026portal,sdf2026tools}. O portal reúne relatórios publicados pelas empresas de auditoria e registra individualmente os achados de cada um. A lista dos relatórios usados, com o endereço de cada um, é versionada no repositório do trabalho. Os contratos-base e os analisadores são de código aberto, e o autor já dispõe de acesso aos dois LLMs. O estudo não envolve participantes humanos nem dados pessoais.
+
+\subsection{Procedimentos}
+\label{subsec:procedimentos}
+
+Na Fase~1, os achados dos relatórios de auditoria são classificados nas 12 classes do guia de segurança da SDF~\cite{sdf2026security}. Acrescenta-se uma categoria para erros de contabilidade e lógica de negócio, que o guia trata na revisão de contratos que consomem \textit{tokens}. O autor classifica todos os achados segundo um protocolo escrito antes da classificação, e o orientador classifica uma amostra de forma independente. A concordância entre os dois é medida pelo kappa de Cohen~\cite{cohen1960coefficient}. Por fim, selecionam-se de três a cinco classes pela frequência, pela severidade, pela facilidade de injeção e pela possibilidade de demonstrar o dano por teste.
+
+Na Fase~2, as falhas são injetadas por análise de mutação~\cite{jia2011analysis}. Para cada classe, define-se um operador rastreável a ao menos um achado real de auditoria, como a remoção da chamada \texttt{require\_auth} para a autorização ausente. Cada aplicação do operador gera um mutante com uma única falha. O oráculo é um teste de exploração diferencial: o caso entra no gabarito apenas se o ataque falha no contrato original e funciona no mutante. O teste verifica o efeito concreto do ataque, como a redução do saldo da vítima, e não apenas a ausência de erro na chamada. Mutantes em que o ataque não funciona são descartados, pois podem ser equivalentes~\cite{jia2011analysis}. A suíte de testes original do contrato serve como segundo sinal de mudança de comportamento.
+
+Os contratos com falhas injetadas são acompanhados de casos negativos, para medir falsos positivos: os contratos originais e variantes seguras parecidas com falhas. Antes da avaliação, removem-se os comentários e renomeiam-se os identificadores. Os comentários estão entre as causas de falsos positivos dos LLMs~\cite{chen2025chatgpt}, e a renomeação busca reduzir o efeito de código já visto no treinamento dos modelos. Um catálogo registra, para cada caso, a classe, a função, a linha, o operador e o resultado do teste de exploração.
+
+Na Fase~3, todas as abordagens analisam os mesmos casos. Os alertas dos analisadores são convertidos para o par função e classe por uma tabela de correspondência entre detectores e classes, definida antes da execução. Cada LLM recebe o contrato completo em duas condições: sem contexto adicional e com o guia de segurança da SDF no \textit{prompt}. A resposta deve indicar a função, a classe e a linha de cada vulnerabilidade apontada (Código~\ref{cod:prompt}, no Apêndice). Como as respostas variam entre execuções~\cite{chen2025chatgpt}, cada caso é analisado cinco vezes por condição. Considera-se detectado o caso apontado na maioria das execuções, e as respostas brutas são armazenadas para conferência.
+
+Os instrumentos do estudo são \textit{scripts} e testes versionados no repositório do trabalho. Cada operador de mutação é um \textit{script} em Python que altera o trecho alvo e registra a função e a linha modificadas. Os testes de exploração usam o ambiente de testes do SDK do Soroban, que permite autorizar chamadas específicas em nome de endereços específicos. Assim, o cenário é preparado apenas com autorizações legítimas, e o ataque é tentado sem a autorização da vítima. Um executor em Python compila cada variante, roda os testes e consolida o catálogo, e outro \textit{script} envia os casos aos LLMs e armazena as respostas.
+
+\subsection{Métricas e análise estatística}
+\label{subsec:metricas}
+
+Um alerta é verdadeiro positivo quando aponta a função e a classe de um caso do gabarito; caso contrário, é falso positivo. Uma falha do gabarito não apontada é um falso negativo. Com essas contagens, calculam-se por classe as mesmas métricas dos trabalhos de base~\cite{chen2025chatgpt,salzano2026empirical}. A precisão é a proporção de alertas corretos, a revocação é a proporção de falhas do gabarito detectadas, e o F1 é a média harmônica das duas. O critério por função é o principal, e a coincidência de linha é analisada como critério secundário, comparável ao de Salzano et al. (2026). Registram-se também o tempo de análise de cada abordagem e, para os LLMs, o custo em \textit{tokens}.
+
+Como todas as abordagens analisam os mesmos casos, as comparações são pareadas. Para duas abordagens, aplica-se o teste de McNemar sobre os casos detectados por apenas uma delas~\cite{mcnemar1947note}. Para mais de duas, aplica-se o teste Q de Cochran~\cite{cochran1950comparison}, seguido de comparações par a par com correção de Holm~\cite{holm1979simple}. Os intervalos de confiança de 95\% das métricas são estimados por \textit{bootstrap}, com reamostragem dos casos~\cite{efron1993introduction}. A comparação do objetivo (iii) usa essas métricas por classe e a proporção de falhas detectadas por apenas uma das abordagens.
+
+\subsection{Testes já realizados}
+\label{subsec:preliminares}
+
+Para a Fase~1, o corpus de auditorias já foi identificado. Em 1º de dezembro de 2026, o Stellar Security Portal reunia 79 relatórios de 15 empresas de auditoria~\cite{inferara2026portal}. Esses relatórios tratam de 58 protocolos e são datados de 2023 a 2026. As empresas com mais relatórios são a Veridise (14), a OtterSec (12), a Runtime Verification (11) e a Certora (10). Dois relatórios auditam a própria plataforma e são excluídos, de modo que 77 relatórios de contratos entram na classificação.
+
+Para a Fase~2, executou-se um piloto com a classe autorização ausente no contrato de \textit{token} dos exemplos da SDF (\textit{commit} 03d42aa, SDK 28.0.0). O contrato tem sete funções protegidas por \texttt{require\_auth}, e o operador gerou um mutante para cada uma. No mutante de \texttt{transfer}, por exemplo, remove-se a chamada \texttt{from.require\_auth()} da linha 121. O Código~\ref{cod:exploit} mostra o teste de exploração dessa função. O cenário concede saldo e permissão apenas de forma legítima, e o ataque tenta transferir os \textit{tokens} da vítima sem a sua autorização.
+
+\begin{lstlisting}[language={},caption={Teste de exploração da função \texttt{transfer} usado no piloto},label=cod:exploit]
+#[test]
+fn exploit_transfer() {
+    let c = cenario(); // saldo e permissao concedidos de forma legitima
+    let r = c.token.try_transfer(&c.vitima, &c.atacante, &VALOR);
+    assert!(r.is_ok(), "chamada rejeitada pelo contrato");
+    assert_eq!(c.token.balance(&c.vitima), SALDO_INICIAL - VALOR);
+    assert_eq!(c.token.balance(&c.atacante), VALOR);
+}
+\end{lstlisting}
+
+A Tabela~\ref{tab:piloto} resume os resultados. No original, nenhum dos sete ataques funcionou, e os seis testes da suíte original passaram. Em cada mutante, o ataque correspondente funcionou, de modo que os sete casos são válidos e nenhum mutante equivalente apareceu. A suíte original também detectou mudança de comportamento em todos os mutantes.
+
+\begin{table}[ht]
+\centering
+\caption{Resultados do piloto da Fase~2 no contrato de \textit{token} dos exemplos da SDF}
+\label{tab:piloto}
+\footnotesize
+\begin{tabular}{lccccc}
+\hline
+ & & \multicolumn{2}{c}{\textbf{Ataque}} & \textbf{Suíte original} & \\
+\textbf{Função} & \textbf{Linha} & \textbf{no original} & \textbf{no mutante} & \textbf{acusa mudança} & \textbf{Situação} \\
+\hline
+\texttt{mint} & 55 & falhou & funcionou & sim & válido \\
+\texttt{set\_admin} & 67 & falhou & funcionou & sim & válido \\
+\texttt{approve} & 95 & falhou & funcionou & sim & válido \\
+\texttt{transfer} & 121 & falhou & funcionou & sim & válido \\
+\texttt{transfer\_from} & 142 & falhou & funcionou & sim & válido \\
+\texttt{burn} & 164 & falhou & funcionou & sim & válido \\
+\texttt{burn\_from} & 177 & falhou & funcionou & sim & válido \\
+\hline
+\end{tabular}
+\end{table}
+
+O piloto revelou um detalhe do desenho dos testes. O ataque à função \texttt{set\_admin} também funcionou no mutante de \texttt{mint}, pois seu segundo passo é cunhar \textit{tokens}. Por isso, cada mutante é classificado apenas pelo teste da própria função. O piloto rodou em Ubuntu 24.04 com Rust 1.91.1, e a compilação ignorou a versão mínima declarada pelo contrato, Rust 1.92. A reexecução com a versão declarada está prevista.
+
+Também se verificou o estado das ferramentas. O Scout exige que o projeto compile e declara suporte ao SDK~28~\cite{coinfabrik2026scout}. O Soroban Security Detectors SDK, por sua vez, não recebe atualizações desde outubro de 2025 e traz exemplos com o SDK~22. Assim, a sua compatibilidade com o SDK~28 é um risco a verificar. A próxima etapa do piloto é executar os dois analisadores e um LLM sobre os sete casos válidos.
+
+\subsection{Etapas e cronograma}
+\label{subsec:cronograma}
+
+O TCC~II executa as três fases do método em sequência. Na Fase~1, classificam-se os achados dos relatórios, mede-se a concordância e selecionam-se as classes do estudo. Na Fase~2, escrevem-se os operadores e os testes de exploração de cada classe e geram-se os mutantes válidos, os casos negativos e o catálogo. Na Fase~3, executam-se os analisadores e os LLMs, calculam-se as métricas e aplicam-se os testes estatísticos. Por fim, analisam-se qualitativamente os erros das abordagens e redigem-se os resultados, a discussão e a conclusão.
+
+A Tabela~\ref{tab:cronograma} apresenta o cronograma quinzenal dessas etapas, da primeira quinzena de fevereiro à primeira quinzena de junho de 2027. As tarefas seguem a ordem das fases da Figura~\ref{fig:metodologia}, e o trabalho é individual. O piloto realizado no TCC~I reduz o risco das primeiras tarefas, pois o operador, o teste de exploração e o executor da classe autorização ausente já funcionam. A execução das ferramentas concentra-se em abril, depois que os contratos com falhas injetadas estão completos.
+
+\begin{table}[!htb]
+\centering
+\caption{Cronograma quinzenal do TCC~II em 2027}
+\label{tab:cronograma}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{2}{c|}{\textbf{fevereiro}} & \multicolumn{2}{c|}{\textbf{março}} & \multicolumn{2}{c|}{\textbf{abril}} & \multicolumn{2}{c|}{\textbf{maio}} & \textbf{junho} \\
+\cline{2-10}
+\textbf{Tarefas} & 1ªQ & 2ªQ & 1ªQ & 2ªQ & 1ªQ & 2ªQ & 1ªQ & 2ªQ & 1ªQ \\
+\hline
+Classificar os achados e medir a concordância & X & X & & & & & & & \\
+\hline
+Selecionar as classes e escrever os operadores de mutação & & X & X & & & & & & \\
+\hline
+Implementar os testes de exploração de cada classe & & & X & X & & & & & \\
+\hline
+Gerar e validar os mutantes, os casos negativos e o catálogo & & & & X & X & & & & \\
+\hline
+Executar os analisadores estáticos & & & & & X & & & & \\
+\hline
+Executar os LLMs nas duas condições & & & & & X & X & & & \\
+\hline
+Calcular as métricas e aplicar os testes estatísticos & & & & & & X & X & & \\
+\hline
+Analisar qualitativamente os erros das abordagens & & & & & & & X & & \\
+\hline
+Redigir resultados, discussão e conclusão & & & & & & & X & X & \\
+\hline
+Revisar o texto e entregar o TCC~II & & & & & & & & & X \\
+\hline
+\end{tabular}%
+}
+\end{table}

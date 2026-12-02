@@ -1,0 +1,8 @@
+id,classe,classe_guia_sdf,base,arquivo,funcao,linha_original,operador,exploit_test,exploit_no_original,exploit_no_mutante,status,suite_original_falhas
+MUT-AUTH-token-mint,autorizacao_ausente,1,stellar/soroban-examples@03d42aa,token/src/contract.rs,mint,55,rm_require_auth,exploit_mint,falhou,funcionou,valido,test
+MUT-AUTH-token-set_admin,autorizacao_ausente,1,stellar/soroban-examples@03d42aa,token/src/contract.rs,set_admin,67,rm_require_auth,exploit_set_admin,falhou,funcionou,valido,test
+MUT-AUTH-token-approve,autorizacao_ausente,1,stellar/soroban-examples@03d42aa,token/src/contract.rs,approve,95,rm_require_auth,exploit_approve,falhou,funcionou,valido,test
+MUT-AUTH-token-transfer,autorizacao_ausente,1,stellar/soroban-examples@03d42aa,token/src/contract.rs,transfer,121,rm_require_auth,exploit_transfer,falhou,funcionou,valido,test
+MUT-AUTH-token-transfer_from,autorizacao_ausente,1,stellar/soroban-examples@03d42aa,token/src/contract.rs,transfer_from,142,rm_require_auth,exploit_transfer_from,falhou,funcionou,valido,test
+MUT-AUTH-token-burn,autorizacao_ausente,1,stellar/soroban-examples@03d42aa,token/src/contract.rs,burn,164,rm_require_auth,exploit_burn,falhou,funcionou,valido,test_burn
+MUT-AUTH-token-burn_from,autorizacao_ausente,1,stellar/soroban-examples@03d42aa,token/src/contract.rs,burn_from,177,rm_require_auth,exploit_burn_from,falhou,funcionou,valido,test_burn

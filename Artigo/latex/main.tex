@@ -1,0 +1,131 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% How to use writeLaTeX: 
+%
+% You edit the source code here on the left, and the preview on the
+% right shows you the result within a few seconds.
+%
+% Bookmark this page and share the URL with your co-authors. They can
+% edit at the same time!
+%
+% You can upload figures, bibliographies, custom classes and
+% styles using the files menu.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage{float} 
+\usepackage[brazil]{babel}
+\usepackage{tabularx}
+\newcolumntype{C}{>{\centering\arraybackslash}X} % <-- modified
+\usepackage[utf8]{inputenc}  
+\usepackage[inline]{enumitem}
+\usepackage{tcolorbox}
+\usepackage[section]{placeins} % mantém tabelas e figuras dentro da própria seção
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.symbols,backgrounds,calc}
+
+
+%%%%%%%%%%%%%%%%% Pacotes para inserção de algoritmos - BEGIN
+\usepackage[ruled,lined]{algorithm2e}
+
+
+% Pacote para a definição de novas cores
+\usepackage{xcolor}
+% Definindo novas cores
+\definecolor{verde}{rgb}{0.25,0.5,0.35}
+\definecolor{jpurple}{rgb}{0.5,0,0.35}
+\definecolor{darkgreen}{rgb}{0.0, 0.2, 0.13}
+%\definecolor{oldmauve}{rgb}{0.4, 0.19, 0.28}
+
+\usepackage{listings}
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{jpurple}\bfseries,
+    stringstyle=\color{red},
+    commentstyle=\color{verde},
+    morecomment=[s][\color{blue}]{/**}{*/},
+    extendedchars=true,
+    showspaces=false,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true,
+    backgroundcolor=\color{white!10},
+    breakautoindent=true,
+    captionpos=b,
+    xleftmargin=0pt,
+    tabsize=2
+}
+%%%%%%%%%%%%%%%%% Pacotes para inserção de algoritmos - END
+\renewcommand{\lstlistingname}{Código}
+
+     
+\sloppy
+
+\title{Detecção de vulnerabilidades em contratos inteligentes Soroban: um estudo comparativo entre analisadores estáticos e modelos de linguagem}
+
+\author{Matheus Brasil Aguiar}
+
+
+\address{Departamento de Engenharia de Software\\
+Pontifícia Universidade Católica de Minas Gerais (PUC-Minas)\\
+Belo Horizonte -- BH -- Brasil
+  \email{matheusbrasilaguiar@gmail.com}
+}
+
+\begin{document} 
+
+\maketitle
+
+\begin{abstract}
+  The Stellar Development Foundation (SDF) publishes a security guide for Soroban smart contracts that recommends two static analyzers before audits, and the Stellar security tools page also lists a tool based on large language models (LLMs). However, little is known about which vulnerability classes these approaches detect on the platform. This work evaluates the effectiveness of static analyzers and LLMs in this task. The study is a controlled experiment: three to five classes are selected from public audit reports, faults of these classes are injected by mutation into open-source contracts and validated by exploit tests, and the approaches are compared by per-class precision and recall, with paired statistical tests. A pilot produced seven valid missing-authorization cases.
+\end{abstract}
+     
+\begin{resumo}
+  A Stellar Development Foundation (SDF) publica um guia de segurança para contratos inteligentes Soroban que recomenda dois analisadores estáticos antes das auditorias, e a página de ferramentas de segurança da Stellar lista também uma ferramenta baseada em modelos de linguagem de grande porte (LLMs). Contudo, pouco se sabe sobre quais classes de vulnerabilidade essas abordagens detectam na plataforma. Este trabalho avalia a eficácia de analisadores estáticos e de LLMs nessa detecção. O estudo é um experimento controlado: de três a cinco classes são selecionadas em auditorias públicas, falhas dessas classes são injetadas por mutação em contratos de código aberto e validadas por testes de exploração, e as abordagens são comparadas por precisão e revocação em cada classe, com testes estatísticos pareados. Um piloto gerou sete casos válidos de autorização ausente.
+\end{resumo}
+
+
+\begin{tcolorbox}
+\footnotesize
+\textbf{Bacharelado em Engenharia de \emph{Software} - PUC Minas\\
+Trabalho de Conclusão de Curso (TCC)} \\
+
+\indent
+Orientador de conteúdo (TCC I): Leonardo Vilela - leonardocardoso@pucminas.br\\
+Orientador de conteúdo (TCC I): Filipe Torio - filipenhimi@pucminas.br\\
+Orientador acadêmico (TCC I): Cleiton Tavares - cleitontavares@pucminas.br \\
+Orientador do TCC II: (A ser definido no próximo semestre)\\ \\
+Belo Horizonte, 10 de novembro de 2026.
+\end{tcolorbox}
+
+
+\input{Sections/01_Introducao}
+\input{Sections/02_Fundamentacao_Teorica}
+\input{Sections/03_Trabalhos_Relacionados}
+\input{Sections/04_Materiais_Metodos}
+
+%======================================
+%incluir imediatamente após o texto da última seção, antes das referências
+\section*{Pacote de Replicação}
+
+O pacote de replicação deste trabalho encontra-se disponível em:
+
+\url{https://github.com/matheusbrasilaguiar/plf-es-2026-2-tcci-pes-matheusbrasilaguiar} %link do repositório GitHub do trabalho.
+
+%======================================
+
+\input{Sections/Uso_IA}
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\appendix
+\section*{Apêndice}
+\input{Sections/Apendice}
+
+\end{document}

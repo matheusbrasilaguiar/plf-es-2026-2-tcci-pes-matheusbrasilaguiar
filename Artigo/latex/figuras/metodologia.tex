@@ -1,0 +1,99 @@
+% Figura 1: fases do método (TikZ). Compila diretamente no Overleaf.
+\definecolor{fase1}{RGB}{47,85,130}
+\definecolor{fase2}{RGB}{145,88,28}
+\definecolor{fase3}{RGB}{38,104,74}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  >={Stealth[length=2mm]},
+  ativ/.style={draw=#1, line width=0.6pt, rounded corners=3pt, fill=white, align=center,
+               minimum width=2.2cm, minimum height=0.95cm, inner sep=3pt},
+  artef/.style={draw=#1, line width=0.6pt, tape, tape bend top=none, fill=#1!14, align=center,
+                minimum width=2.0cm, minimum height=0.8cm, inner sep=3pt},
+  base/.style={draw=#1, line width=0.6pt, cylinder, shape border rotate=90, aspect=0.18,
+               fill=#1!14, align=center, minimum width=2.4cm, minimum height=1.05cm, inner sep=2pt},
+  ferr/.style={draw=#1, double, double distance=1pt, fill=white, align=center,
+               minimum width=2.2cm, minimum height=0.8cm, inner sep=3pt},
+  dec/.style={draw=#1, line width=0.6pt, diamond, aspect=1.8, fill=white, align=center, inner sep=1pt},
+  raia/.style={draw=#1!45, fill=#1!6, rounded corners=3pt},
+  titulo/.style={text=#1, font=\sffamily\footnotesize\bfseries, anchor=north east, inner sep=2pt},
+  rotfase/.style={fill=#1, text=white, font=\sffamily\scriptsize\bfseries, rounded corners=2pt,
+                  inner xsep=3pt, inner ysep=1.5pt, anchor=east},
+  num/.style={circle, fill=#1, text=white, font=\sffamily\scriptsize\bfseries,
+              inner sep=0pt, minimum size=3.8mm},
+  rotulo/.style={font=\sffamily\scriptsize},
+  fluxo/.style={->, semithick, draw=black!80},
+]
+
+% Raias das fases
+\begin{scope}[on background layer]
+  \draw[raia=fase1] (0.05,0)     rectangle (14.95,-3.1);
+  \draw[raia=fase2] (0.05,-3.4)  rectangle (14.95,-6.4);
+  \draw[raia=fase3] (0.05,-6.7)  rectangle (14.95,-10.2);
+\end{scope}
+\node[titulo=fase1] (t1) at (14.85,-0.1) {Seleção das classes};
+\node[rotfase=fase1] at ([xshift=-1.5mm]t1.west) {Fase 1};
+\node[titulo=fase2] (t2) at (14.85,-3.5) {Injeção e validação de falhas};
+\node[rotfase=fase2] at ([xshift=-1.5mm]t2.west) {Fase 2};
+\node[titulo=fase3] (t3) at (14.85,-6.8) {Avaliação das abordagens};
+\node[rotfase=fase3] at ([xshift=-1.5mm]t3.west) {Fase 3};
+
+% Fase 1
+\node[base=fase1]  (rel)  at (1.95,-1.0)  {Relatórios de\\auditoria (79)};
+\node[artef=fase1] (guia) at (1.95,-2.3)  {Guia de segurança\\da SDF (12 classes)};
+\node[ativ=fase1]  (cls)  at (5.6,-1.65)  {Classificar os\\achados (kappa\\de Cohen)};
+\node[ativ=fase1]  (sel)  at (8.75,-1.65)  {Selecionar de\\3 a 5 classes};
+\node[artef=fase1] (cl)   at (11.85,-1.65) {Classes do\\estudo};
+\draw[fluxo] (rel.east) -- (cls);
+\draw[fluxo] (guia.east) -- (cls);
+\draw[fluxo] (cls) -- (sel);
+\draw[fluxo] (sel) -- (cl);
+
+% Fase 2
+\node[base=fase2]  (ctr)  at (1.95,-4.95) {Contratos-base\\(versões fixadas)};
+\node[ativ=fase2]  (mut)  at (5.1,-4.95)  {Aplicar\\operadores\\de mutação};
+\node[ativ=fase2]  (tst)  at (8.0,-4.95)  {Teste de\\exploração\\diferencial};
+\node[dec=fase2]   (val)  at (10.6,-4.95) {Válido?};
+\node[ativ=fase2]  (ano)  at (13.3,-4.95) {Anonimizar\\e catalogar};
+\node[draw=fase2, dashed, rounded corners=3pt, fill=white, align=center, inner sep=2pt]
+                   (des)  at (10.6,-6.0)  {Descartado};
+\draw[fluxo] (cl.south) -- (cl.south |- 0,-3.25) -| (mut.north);
+\draw[fluxo] (ctr) -- (mut);
+\draw[fluxo] (mut) -- (tst);
+\draw[fluxo] (tst) -- (val);
+\draw[fluxo] (val) -- node[rotulo, above] {sim} (ano);
+\draw[fluxo] (val) -- node[rotulo, left] {não} (des);
+
+% Fase 3
+\node[base=fase3]  (ben)  at (1.6,-8.45)  {Contratos com\\falhas injetadas\\(gabarito)};
+\node[ferr=fase3]  (sa)   at (4.85,-7.6)  {Scout e Soroban\\Security\\Detectors SDK};
+\node[ferr=fase3]  (llm)  at (4.85,-9.3)  {LLMs (Claude e\\GPT), sem e com\\o guia (5 vezes)};
+\node[ativ=fase3]  (cmp)  at (7.85,-8.45) {Comparar\\com o\\gabarito};
+\node[ativ=fase3]  (met)  at (10.6,-8.45) {Métricas por\\classe e testes\\pareados};
+\node[artef=fase3] (res)  at (13.55,-8.45) {Resultados\\dos objetivos\\(i) a (iii)};
+\draw[fluxo] (ano.south) -- (ano.south |- 0,-6.55) -| (ben.north);
+\draw[fluxo] (ben.east) -- (sa.west);
+\draw[fluxo] (ben.east) -- (llm.west);
+\draw[fluxo] (sa.east) -- (cmp.west);
+\draw[fluxo] (llm.east) -- (cmp.west);
+\draw[fluxo] (cmp) -- (met);
+\draw[fluxo] (met) -- (res);
+
+% Numeração das atividades
+\foreach \n/\no/\cor in {cls/1/fase1, sel/2/fase1, mut/3/fase2, tst/4/fase2, ano/5/fase2, cmp/6/fase3, met/7/fase3}
+  \node[num=\cor] at (\n.north east) {\no};
+
+% Legenda
+\begin{scope}[shift={(0.55,-10.65)}, every node/.style={font=\sffamily\scriptsize}]
+  \node[draw=black!70, rounded corners=2pt, minimum width=0.6cm, minimum height=0.32cm] (la) at (0,0) {};
+  \node[num=black!65, minimum size=2.8mm, font=\sffamily\tiny\bfseries] at (la.north east) {1};
+  \node[anchor=west] at (0.45,0) {Atividade};
+  \node[draw=black!70, tape, tape bend top=none, fill=black!10, minimum width=0.6cm, minimum height=0.32cm] at (2.75,0) {};
+  \node[anchor=west] at (3.15,0) {Artefato};
+  \node[draw=black!70, cylinder, shape border rotate=90, aspect=0.25, fill=black!10, minimum width=0.5cm, minimum height=0.42cm] at (5.4,0) {};
+  \node[anchor=west] at (5.75,0) {Conjunto de dados};
+  \node[draw=black!70, double, double distance=0.8pt, minimum width=0.6cm, minimum height=0.32cm] at (8.7,0) {};
+  \node[anchor=west] at (9.1,0) {Ferramenta};
+  \node[draw=black!70, diamond, aspect=1.8, minimum width=0.6cm, minimum height=0.36cm, inner sep=0pt] at (11.3,0) {};
+  \node[anchor=west] at (11.7,0) {Decisão};
+\end{scope}
+\end{tikzpicture}

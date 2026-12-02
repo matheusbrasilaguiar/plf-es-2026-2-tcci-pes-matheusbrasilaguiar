@@ -1,0 +1,80 @@
+report_id,titulo,auditor,protocolo,data,base_da_data,substituido_por,escopo,url
+27,Soroswap core: OtterSec (Soroswap Audit),OtterSec,Soroswap core,2023-12-26,publicacao,,contrato,https://stellarsecurityportal.com/report/27
+9,Blend Protocol: Certora (Blend Security Assessment Report),Certora,Blend Protocol,2023-12-31,publicacao,,contrato,https://stellarsecurityportal.com/report/9
+28,Stellar Soroban Core: Veridise (Auditing Report for Soroban Stellar Soroban Core V2),Veridise,Stellar Soroban Core,2024-01-02,publicacao,42,plataforma (excluido na Fase 1),https://stellarsecurityportal.com/report/28
+14,comet-contracts-v1: OtterSec (Comet Audit),OtterSec,comet-contracts-v1,2024-01-14,publicacao,,contrato,https://stellarsecurityportal.com/report/14
+33,xycloans: OtterSec (xycLoans Audit),OtterSec,xycloans,2024-01-18,publicacao,,contrato,https://stellarsecurityportal.com/report/33
+22,Reflector Oracle Protocol: OtterSec (Reflector Audit),OtterSec,Reflector Oracle Protocol,2024-01-24,publicacao,,contrato,https://stellarsecurityportal.com/report/22
+8,Soroban - Band Standard Reference Contract: Runtime Verification,Runtime Verification,Soroban - Band Standard Reference Contract,2024-02-18,publicacao,,contrato,https://stellarsecurityportal.com/report/8
+4,Allbridge Soroban Bridge: Quarkslab,Quarkslab,Allbridge Soroban Bridge,2024-02-21,publicacao,,contrato,https://stellarsecurityportal.com/report/4
+1,Blend Protocol: OtterSec (Blend Capital Security Assessment),OtterSec,Blend Protocol,2024-02-28,publicacao,,contrato,https://stellarsecurityportal.com/report/1
+50,Cables: Certora (Security Assessment Report Cables Finance),Certora,Cables,2024-04-09,publicacao,,contrato,https://stellarsecurityportal.com/report/50
+15,Allbridge Estrela: Quarkslab (Allbridge Estrela | 2024),Quarkslab,Allbridge Estrela,2024-04-22,publicacao,,contrato,https://stellarsecurityportal.com/report/15
+17,Excellar: CoinFabrik (Excellar Audit),CoinFabrik,Excellar,2024-04-29,publicacao,,contrato,https://stellarsecurityportal.com/report/17
+21,PhoenixDeFiHub: Veridise,Veridise,PhoenixDeFiHub,2024-05-02,publicacao,,contrato,https://stellarsecurityportal.com/report/21
+18,FxDAO-SC: Runtime Verification (Security Audit Report FxDAO),Runtime Verification,FxDAO-SC,2024-05-16,publicacao,,contrato,https://stellarsecurityportal.com/report/18
+24,Slender: Certora (Slender Security Assessment Report),Certora,Slender,2024-05-21,publicacao,,contrato,https://stellarsecurityportal.com/report/24
+67,HiYield: Veridise (Lydia Labs: HiYield),Veridise,HiYield,2024-05-29,registro no portal,,contrato,https://stellarsecurityportal.com/report/67
+19,Huma protocol: Certora (Security Assessment & Formal Verification Report | Huma protocol),Certora,Huma protocol,2024-07-03,publicacao,,contrato,https://stellarsecurityportal.com/report/19
+25,Soroban Governor: OtterSec (Soroban Governor Security Assessment),OtterSec,Soroban Governor,2024-07-03,publicacao,,contrato,https://stellarsecurityportal.com/report/25
+31,Stellar Soroban integration with the Tricorn Bridge: Coinspect (Soroban Source Code Audit - Tricorn Bridge),Coinspect,Stellar Soroban integration with the Tricorn Bridge,2024-07-24,publicacao,,contrato,https://stellarsecurityportal.com/report/31
+26,Stellar Timelock Contract: Veridise,Veridise,Stellar Timelock Contract,2024-08-05,publicacao,,contrato,https://stellarsecurityportal.com/report/26
+29,Soroswap Aggregator: Runtime Verification (Security Audit Report Soroswap Aggregator),Runtime Verification,Soroswap Aggregator,2024-08-30,publicacao,,contrato,https://stellarsecurityportal.com/report/29
+12,BondHive: CoinFabrik (BondHive Audit),CoinFabrik,BondHive,2024-09-29,publicacao,,contrato,https://stellarsecurityportal.com/report/12
+11,ICON xCall: Coinspect (Smart Contract Audit xCall Soroban Implementation),Coinspect,ICON xCall,2024-09-30,publicacao,,contrato,https://stellarsecurityportal.com/report/11
+23,Reflector DAO Contract and Reflector Subscription Contract: Certora (Reflector Security Assessment v1),Certora,Reflector DAO Contract and Reflector Subscription Contract,2024-10-09,publicacao,,contrato,https://stellarsecurityportal.com/report/23
+5,Aquarius AMM: Certora (Aquarius AMM Security Report by Certora),Certora,Aquarius AMM,2024-12-12,publicacao,,contrato,https://stellarsecurityportal.com/report/5
+32,Wombat-Exchange: Veridise (Auditing Report for Wombat-Exchange),Veridise,Wombat-Exchange,2024-12-23,publicacao,,contrato,https://stellarsecurityportal.com/report/32
+20,OrbitCDP: Veridise (Veridise Audit Report: OrbitCDP),Veridise,OrbitCDP,2024-12-25,publicacao,,contrato,https://stellarsecurityportal.com/report/20
+10,Blend Protocol V1: Certora (Blend-Contract Formal Verification Report),Certora,Blend Protocol V1,2025-01-14,publicacao,,contrato,https://stellarsecurityportal.com/report/10
+16,Allbridge Estrela: Quarkslab (Allbridge Estrela | 2025),Quarkslab,Allbridge Estrela,2025-02-04,publicacao,,contrato,https://stellarsecurityportal.com/report/16
+13,ClickPesa Oracle Aggregator: Runtime Verification,Runtime Verification,ClickPesa Oracle Aggregator,2025-02-19,publicacao,,contrato,https://stellarsecurityportal.com/report/13
+2,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library 0.1.0 Audit),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2025-02-20,publicacao,,contrato,https://stellarsecurityportal.com/report/2
+43,Soroswap Aggregator: OtterSec (Defindex),OtterSec,Soroswap Aggregator,2025-03-17,publicacao,,contrato,https://stellarsecurityportal.com/report/43
+30,Token Vesting Factory and Token Vesting Manager: Runtime Verification (Security Audit Report TokenOps),Runtime Verification,Token Vesting Factory and Token Vesting Manager,2025-03-24,publicacao,,contrato,https://stellarsecurityportal.com/report/30
+45,Axelar Network: OtterSec (Axelar Stellar Security Assessment),OtterSec,Axelar Network,2025-04-08,publicacao,,contrato,https://stellarsecurityportal.com/report/45
+46,StellarBroker: Runtime Verification (Security Audit Report for StellarBroker),Runtime Verification,StellarBroker,2025-04-27,publicacao,,contrato,https://stellarsecurityportal.com/report/46
+44,GrantPicks: Veridise (Veridise Auditing Report for GrantPicks),Veridise,GrantPicks,2025-04-29,publicacao,,contrato,https://stellarsecurityportal.com/report/44
+47,Untangled: Veridise (Veridise Auditing Report for Untangled Finance),Veridise,Untangled,2025-05-21,publicacao,,contrato,https://stellarsecurityportal.com/report/47
+51,Blend Protocol V2: Certora (Blend v2 - Formal Verification Draft v2 Report),Certora,Blend Protocol V2,2025-05-31,publicacao,,contrato,https://stellarsecurityportal.com/report/51
+73,CapyFi: Coinspect (CapyFi Smart Contract Audit - Coinspect),Coinspect,CapyFi,2025-06-10,registro no portal,,contrato,https://stellarsecurityportal.com/report/73
+85,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library v0.2.0),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2025-07-03,registro no portal,,contrato,https://stellarsecurityportal.com/report/85
+35,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library v0.3.0-rc.2 Audit),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2025-07-09,publicacao,,contrato,https://stellarsecurityportal.com/report/35
+38,Blend Protocol V2: Code4rena (Blend Smart Contract Security Assessment),Code4rena,Blend Protocol V2,2025-08-12,publicacao,,contrato,https://stellarsecurityportal.com/report/38
+40,Blend Protocol V2: Certora (Security Assessment DRAFT v3 Report Blend v2),Certora,Blend Protocol V2,2025-08-13,publicacao,,contrato,https://stellarsecurityportal.com/report/40
+41,Aquarius AMM: Cantina (Cantina Aquarius Competition Security Report),Cantina,Aquarius AMM,2025-08-31,publicacao,,contrato,https://stellarsecurityportal.com/report/41
+49,Hot Bridge: Veridise (Veridise Auditing Report for Hot Bridge),Veridise,Hot Bridge,2025-08-31,publicacao,,contrato,https://stellarsecurityportal.com/report/49
+64,Smart Escrow Platform: Runtime Verification (Trustless Work Smart Escrow Platform),Runtime Verification,Smart Escrow Platform,2025-09-12,registro no portal,,contrato,https://stellarsecurityportal.com/report/64
+65,zkCross Network: Halborn (Soroban zkCrossDex - ZKCross),Halborn,zkCross Network,2025-09-15,registro no portal,,contrato,https://stellarsecurityportal.com/report/65
+42,Stellar Soroban Core: Veridise,Veridise,Stellar Soroban Core,2025-09-26,publicacao,,plataforma (excluido na Fase 1),https://stellarsecurityportal.com/report/42
+66,Spiko: Halborn (Stellar Contracts - Spiko),Halborn,Spiko,2025-10-03,registro no portal,,contrato,https://stellarsecurityportal.com/report/66
+87,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library v0.5.0 Re-Audit),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2025-10-23,registro no portal,,contrato,https://stellarsecurityportal.com/report/87
+68,Redstone Finance: Veridise (RedStone: Stellar Connector),Veridise,Redstone Finance,2025-10-26,registro no portal,,contrato,https://stellarsecurityportal.com/report/68
+86,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library v0.5.0 Audit),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2025-10-28,registro no portal,,contrato,https://stellarsecurityportal.com/report/86
+69,Reflector DAO Contract and Reflector Subscription Contract: Code4rena (Reflector V3 Audit by Code 4rena (C4)),Code4rena,Reflector DAO Contract and Reflector Subscription Contract,2025-11-11,registro no portal,,contrato,https://stellarsecurityportal.com/report/69
+55,EquitX: Runtime Verification (EquitX - Security Audit Report),Runtime Verification,EquitX,2025-11-16,publicacao,,contrato,https://stellarsecurityportal.com/report/55
+72,Verseprop: Veridise (Verseprop Audit Report),Veridise,Verseprop,2025-12-05,registro no portal,,contrato,https://stellarsecurityportal.com/report/72
+63,Scaffold Registry: Veridise (Scaffold Registry Audit Report),Veridise,Scaffold Registry,2025-12-19,registro no portal,,contrato,https://stellarsecurityportal.com/report/63
+88,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library v0.6.0 Audit),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2026-01-07,registro no portal,,contrato,https://stellarsecurityportal.com/report/88
+76,Volta Circuit: Zellic (Volta Wallet - Zellic Audit Report),Zellic,Volta Circuit,2026-01-30,registro no portal,,contrato,https://stellarsecurityportal.com/report/76
+83,Peridot Finance Protocol: Halborn (Smart Contract Assessment - Peridot Protocol),Halborn,Peridot Finance Protocol,2026-03-09,registro no portal,,contrato,https://stellarsecurityportal.com/report/83
+94,LayerZero V2 Stellar Endpoint: Zellic (LayerZero Stellar Stellar Application Security Assessment),Zellic,LayerZero V2 Stellar Endpoint,2026-03-11,registro no portal,,contrato,https://stellarsecurityportal.com/report/94
+75,OctoLend: Runtime Verification (OctoLend - Untangled - Security Audit Report),Runtime Verification,OctoLend,2026-03-20,registro no portal,,contrato,https://stellarsecurityportal.com/report/75
+74,ROZO: Hacken (Smart Contract Code Review and Security Analysis Report for Rozo),Hacken,ROZO,2026-03-30,registro no portal,,contrato,https://stellarsecurityportal.com/report/74
+70,Alula: Halborn (Smart Contracts - Alula Finance),Halborn,Alula,2026-04-06,registro no portal,,contrato,https://stellarsecurityportal.com/report/70
+81,Centiiv: Veridise (Centiiv Audit Report),Veridise,Centiiv,2026-04-13,registro no portal,,contrato,https://stellarsecurityportal.com/report/81
+89,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library v0.7.0 Audit),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2026-04-26,registro no portal,,contrato,https://stellarsecurityportal.com/report/89
+77,Spectra Finance: Certora (Spectra Bridge - Certora Report),Certora,Spectra Finance,2026-05-01,registro no portal,,contrato,https://stellarsecurityportal.com/report/77
+91,LayerZero V2 Stellar Endpoint: Code4rena,Code4rena,LayerZero V2 Stellar Endpoint,2026-05-05,publicacao,,contrato,https://stellarsecurityportal.com/report/91
+79,Matrixdock gold xuam: OtterSec (Matrixdock Gold XAUm by Ottersec),OtterSec,Matrixdock gold xuam,2026-05-15,registro no portal,,contrato,https://stellarsecurityportal.com/report/79
+98,Splyce Finance: Halborn (concord (fixed-term peer-topeer lending protocol) Splyce),Halborn,Splyce Finance,2026-07-01,registro no portal,,contrato,https://stellarsecurityportal.com/report/98
+80,Matrixdock gold xuam: Runtime Verification (Matrixdock RWA Audit (Gold XAUm)),Runtime Verification,Matrixdock gold xuam,2026-07-02,registro no portal,,contrato,https://stellarsecurityportal.com/report/80
+97,Splyce Finance: Halborn (Smart Contract Assessment Splyce),Halborn,Splyce Finance,2026-07-08,registro no portal,,contrato,https://stellarsecurityportal.com/report/97
+95,LayerZero V2 Stellar Endpoint: OtterSec (LayerZero Stellar Security Assessment),OtterSec,LayerZero V2 Stellar Endpoint,2026-07-14,registro no portal,,contrato,https://stellarsecurityportal.com/report/95
+78,Moonlight: Runtime Verification (Moonlight core),Runtime Verification,Moonlight,2026-07-24,registro no portal,,contrato,https://stellarsecurityportal.com/report/78
+93,Rango Exchange: OtterSec,OtterSec,Rango Exchange,2026-07-29,registro no portal,,contrato,https://stellarsecurityportal.com/report/93
+96,LayerZero V2 Stellar Endpoint: Halborn (LayerZero V2 on Stellar (TCE Review)),Halborn,LayerZero V2 Stellar Endpoint,2026-07-30,registro no portal,,contrato,https://stellarsecurityportal.com/report/96
+82,SODAX: Hashlock (SODAX Icon Foundation (Soroban) Smart Contract Audit Report),Hashlock,SODAX,2026-08-01,registro no portal,,contrato,https://stellarsecurityportal.com/report/82
+92,Sollpay: OtterSec (Mercury Labs Sollpay),OtterSec,Sollpay,2026-08-06,registro no portal,,contrato,https://stellarsecurityportal.com/report/92
+84,Volta Circuit: Oak Security (Volta Soroban Smart Contract),Oak Security,Volta Circuit,2026-10-20,registro no portal,,contrato,https://stellarsecurityportal.com/report/84
+90,OpenZeppelin Stellar Contracts Library: OpenZeppelin (Stellar Contracts Library v0.8.0 Audit),OpenZeppelin,OpenZeppelin Stellar Contracts Library,2026-10-20,registro no portal,,contrato,https://stellarsecurityportal.com/report/90

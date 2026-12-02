@@ -1,0 +1,18 @@
+Este apêndice apresenta o modelo de \textit{prompt} das condições com LLM, mostrado no Código~\ref{cod:prompt}. O modelo é escrito em inglês, idioma da documentação da plataforma. Na condição sem o guia, o bloco do guia é omitido; na condição com o guia, esse bloco recebe o texto integral do guia de segurança da SDF. A lista de classes corresponde às classes selecionadas na Fase~1. O código completo do piloto está no repositório do trabalho.
+
+\begin{lstlisting}[language={},caption={Modelo de \textit{prompt} das condições com LLM},label=cod:prompt]
+You are auditing a Soroban smart contract written in Rust.
+Report every vulnerability you find in the contract below.
+Use only these classes: <classes selected in Phase 1> or "other".
+Answer with a JSON array and nothing else. For each finding, return:
+{"function": "<function name>", "class": "<class>",
+ "line": <line number>, "reason": "<one sentence>"}
+Return [] if you find no vulnerability.
+
+[With-guide condition only]
+SDF security guide (Security Review Guide for Stellar Smart Contracts):
+<full text of the guide>
+
+Contract:
+<anonymized contract source code>
+\end{lstlisting}

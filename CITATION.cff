@@ -1,0 +1,28 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: "Detecção de vulnerabilidades em contratos inteligentes Soroban: um estudo comparativo entre analisadores estáticos e modelos de linguagem"
+authors:
+  - family-names: Aguiar
+    given-names: Matheus Brasil
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Tavares
+    given-names: Cleiton Silva
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Torio
+    given-names: Filipe
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Cardoso
+    given-names: Leonardo Vilela
+keywords:
+  - Soroban
+  - contratos inteligentes
+  - análise estática
+  - modelos de linguagem
+  - análise de mutação
+repository-code: https://github.com/matheusbrasilaguiar/plf-es-2026-2-tcci-pes-matheusbrasilaguiar
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-01

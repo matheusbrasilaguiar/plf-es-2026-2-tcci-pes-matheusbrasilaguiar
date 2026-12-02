@@ -1,0 +1,14 @@
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Piloto: variantes e compilação geradas pelo executor
+Codigo/piloto_autorizacao_ausente/work/
+
+# Python
+__pycache__/

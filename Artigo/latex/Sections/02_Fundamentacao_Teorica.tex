@@ -1,0 +1,27 @@
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+
+Esta seção reúne os conceitos necessários para compreender o estudo, organizados na ordem em que aparecem no método. A Seção~\ref{subsec:soroban} descreve o objeto avaliado: os contratos Soroban e o modelo de segurança da plataforma. A Seção~\ref{subsec:deteccao} apresenta as duas abordagens comparadas, a análise estática e os LLMs. Por fim, a Seção~\ref{subsec:mutacao} trata da técnica usada para construir o gabarito, a análise de mutação, e do problema de decidir se uma falha injetada é real.
+
+\subsection{Contratos inteligentes e o modelo de segurança do Soroban}
+\label{subsec:soroban}
+
+Um contrato inteligente é um programa executado por uma rede de nós que não confiam entre si, sem uma autoridade central~\cite{atzei2017survey}. Como esses programas manipulam ativos de valor, erros de programação podem se tornar vulnerabilidades exploradas para roubar fundos~\cite{atzei2017survey}. No Ethereum, um exemplo clássico é a reentrância, em que um contrato chamado invoca de novo o contrato vítima antes que este conclua a atualização do próprio estado~\cite{atzei2017survey}.
+
+No Soroban, os contratos são escritos em Rust e compilados para WebAssembly~\cite{sdf2026tools,openzeppelin2025detectors}. Eles são construídos com o kit de desenvolvimento de software (SDK, do inglês \textit{Software Development Kit}) da plataforma~\cite{sdf2026examples}. O ambiente de execução bloqueia chamadas reentrantes, e a autorização é explícita: cada operação privilegiada precisa chamar \texttt{require\_auth} sobre o endereço correto~\cite{sdf2026security}. Por isso, a ausência dessa chamada é a falha a ser procurada em revisões de segurança~\cite{sdf2026security}.
+
+Outra particularidade da plataforma está no armazenamento. Os dados armazenados têm um tempo de vida (TTL, do inglês \textit{Time To Live}) que precisa ser estendido~\cite{sdf2026archival}. Quando esse tempo chega a zero, uma entrada persistente fica inacessível até ser restaurada~\cite{sdf2026archival}. O guia de segurança da SDF organiza as falhas da plataforma em 12 classes~\cite{sdf2026security}. Entre elas estão a autorização ausente, a reinicialização, o \textit{overflow} aritmético e as falhas de TTL e arquivamento~\cite{sdf2026security}.
+
+\subsection{Detecção automatizada de vulnerabilidades}
+\label{subsec:deteccao}
+
+A análise estática examina o código-fonte sem executá-lo e procura trechos que violam regras associadas a falhas conhecidas~\cite{chess2004static}. Essas ferramentas tornam a busca por defeitos mais rápida e barata que a inspeção manual, mas os falsos positivos estão entre as principais barreiras ao seu uso~\cite{johnson2013why}. Para o Soroban, o guia de segurança da SDF recomenda dois analisadores de código aberto~\cite{sdf2026security}. O Scout, da CoinFabrik, depende do compilador Rust e só analisa projetos que compilam~\cite{coinfabrik2026scout}. O Soroban Security Detectors SDK, da OpenZeppelin, percorre a árvore sintática do código e inclui um detector de autorização ausente~\cite{openzeppelin2025detectors}.
+
+Os LLMs são treinados com grandes volumes de texto e código e aplicados a tarefas de Engenharia de Software, como a detecção de vulnerabilidades~\cite{hou2024large}. A tarefa é descrita no \textit{prompt}, a entrada textual do modelo, sem ajuste dos seus parâmetros~\cite{brown2020language}. Na estratégia \textit{zero-shot}, adotada neste trabalho, o \textit{prompt} contém a instrução, mas nenhum exemplo resolvido da tarefa~\cite{brown2020language}. Outra estratégia acrescenta à entrada conhecimento externo, como documentos recuperados~\cite{lewis2020retrieval}. A condição do experimento que inclui o guia de segurança da SDF no \textit{prompt} segue essa ideia, com um documento fixo. Como as respostas dos LLMs variam entre execuções~\cite{chen2025chatgpt}, cada consulta precisa ser repetida.
+
+\subsection{Análise de mutação e o problema do oráculo}
+\label{subsec:mutacao}
+
+A análise de mutação insere faltas no programa por pequenas alterações sintáticas definidas por operadores; cada versão alterada é um mutante~\cite{jia2011analysis}. A técnica supõe que essas alterações representam erros comuns de programadores~\cite{jia2011analysis}. Um mutante é equivalente quando difere do original na sintaxe, mas não no comportamento, e identificá-lo é um problema conhecido~\cite{jia2011analysis}. Em programas Java, detectar mutantes correlaciona-se com detectar falhas reais, embora 17\% das falhas estudadas não tenham mutante associado~\cite{just2014mutants}.
+
+Decidir se cada mutante introduz de fato uma falha é uma instância do problema do oráculo de teste, isto é, distinguir o comportamento correto do incorreto~\cite{barr2015oracle}. Um padrão comum para construir oráculos compara as saídas de componentes distintos para o mesmo estímulo~\cite{barr2015oracle}. Uma versão anterior do programa, por exemplo, pode servir de oráculo para a funcionalidade já existente~\cite{barr2015oracle}. Na análise de mutação, diz-se que um teste mata o mutante quando o resultado no mutante difere do resultado no original~\cite{jia2011analysis}. Neste trabalho, essas ideias se combinam em um teste de exploração diferencial, em que o contrato original serve de oráculo. O mutante só é aceito se um ataque falha no original e funciona nele (Seção~\ref{subsec:procedimentos}).
